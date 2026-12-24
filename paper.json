@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 100035,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "24b1818da2cce647cc80584cca28d4b655abe36e387701e017edcadbaffe000e",
+      "sha256": "24b1818da2cce647cc80584cca28d4b655abe36e387701e017edcadbaffe000e"
+    },
+    "source": {
+      "bytes": 14843,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "a49dd24ace313fe5f28044e3f549ba30a4aa78b876578e25ebff40dc15a322d4",
+      "sha256": "a49dd24ace313fe5f28044e3f549ba30a4aa78b876578e25ebff40dc15a322d4"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We give an affine proof of the sharp four-period cutoff 139/120 in Jalan's Conjecture 8.1 (arXiv:2612.00099v1, p. 8), established by AFTD (3 December 2026, four-fold classification and core theorem) and Eriksson (4 December 2026, Theorem 4.2). We apply Kawamura and Soejima's visit-ranking argument to families that cannot cover L consecutive slots but suffice with one extra agent of period L. Starting from AFTD's general theorem, we find the sharp added density for any bound on the number of added periods. For L ≥ 3, failures approaching a fixed cutoff eventually have a prescribed sequence of singleton periods followed by one team. With original periods 3,5,5,5, the sharp total cutoffs for two and three added periods are 949/840 and 65/56.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ffab768f8409d9b440e0f0584722ed664807c6ba",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ffab768f8409d9b440e0f0584722ed664807c6ba/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 100035,
+      "sha256": "24b1818da2cce647cc80584cca28d4b655abe36e387701e017edcadbaffe000e",
+      "url": "/api/v1/collected-papers/jalan-2026-pinwheel-covering-conjecture-8-1-four-periods/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T18:49:14.394482143Z",
+    "record": "jalan-2026-pinwheel-covering-conjecture-8-1-four-periods",
+    "repository_name": "10.5281-zenodo.25610207-sharp-density-bounds-after-compression-and-an-alternative-proof-of-aftd-and",
+    "source": {
+      "bytes": 14843,
+      "sha256": "a49dd24ace313fe5f28044e3f549ba30a4aa78b876578e25ebff40dc15a322d4",
+      "url": "/api/v1/collected-papers/jalan-2026-pinwheel-covering-conjecture-8-1-four-periods/files/source?version=1"
+    },
+    "title": "Sharp density bounds after compression and an alternative proof of AFTD and Eriksson's four-period result on Jalan's pinwheel covering conjecture",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T18:49:14.394482143Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "jalan-2026-pinwheel-covering-conjecture-8-1-four-periods"
+  }
+}

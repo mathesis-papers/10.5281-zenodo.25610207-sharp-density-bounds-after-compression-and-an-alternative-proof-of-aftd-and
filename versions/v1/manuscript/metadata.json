@@ -1,0 +1,23 @@
+{
+  "id": "jalan-2026-pinwheel-covering-conjecture-8-1-four-periods",
+  "revision": 1,
+  "problem_ids": [
+    "jalan-2026-pinwheel-covering-conjecture-8-1-four-periods"
+  ],
+  "topic": "Exact density threshold for pinwheel covering with at most four distinct periods",
+  "title": "Sharp density bounds after compression and an alternative proof of AFTD and Eriksson's four-period result on Jalan's pinwheel covering conjecture",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We give an affine proof of the sharp four-period cutoff 139/120 in Jalan's Conjecture 8.1 (arXiv:2612.00099v1, p. 8), established by AFTD (3 December 2026, four-fold classification and core theorem) and Eriksson (4 December 2026, Theorem 4.2). We apply Kawamura and Soejima's visit-ranking argument to families that cannot cover L consecutive slots but suffice with one extra agent of period L. Starting from AFTD's general theorem, we find the sharp added density for any bound on the number of added periods. For L ≥ 3, failures approaching a fixed cutoff eventually have a prescribed sequence of singleton periods followed by one team. With original periods 3,5,5,5, the sharp total cutoffs for two and three added periods are 949/840 and 65/56.",
+  "summary": "The affine proof recovers the four-period result of AFTD and Eriksson. Applying Kawamura and Soejima's time change and AFTD's general theorem gives sharp conditional density bounds for any number of added periods. At spacing L ≥ 3, near-maximal failures with a fixed bound of r ≥ 2 added periods eventually have singleton periods 2^j L + 1 for 0 ≤ j ≤ r − 2 and one remaining team.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ffab768f8409d9b440e0f0584722ed664807c6ba/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean"
+}

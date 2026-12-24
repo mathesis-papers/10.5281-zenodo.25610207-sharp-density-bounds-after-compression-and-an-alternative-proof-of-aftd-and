@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sharp density bounds after compression and an alternative proof of AFTD and Eriksson's four-period result on Jalan's pinwheel covering conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Pinwheel covering; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sharp density bounds after compression and an alternative proof of AFTD and Eriksson's four-period result on Jalan's pinwheel covering conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small and ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an affine proof of the sharp four-period cutoff 139/120 in Jalan's Conjecture 8.1 (arXiv:2612.00099v1, p. 8), established by AFTD (3 December 2026, four-fold classification and core theorem) and Eriksson (4 December 2026, Theorem 4.2). We apply Kawamura and Soejima's visit-ranking argument to families that cannot cover $L$ consecutive slots but suffice with one extra agent of period $L$. Starting from AFTD's general theorem, we find the sharp added density for any bound on the number of added periods. For $L\ge3$, failures approaching a fixed cutoff eventually have a prescribed sequence of singleton periods followed by one team. With original periods $3,5,5,5$, the sharp total cutoffs for two and three added periods are $949/840$ and $65/56$.
+\end{abstract}
+
+\section{The four-period problem}
+
+How much density must we add to a fixed family to guarantee a pinwheel cover? For the periods $3,5,5,5$ with two extra teams, the sharp total cutoff is $949/840$. We examine the slots the original agents must leave free.
+
+We use Jalan's conventions \cite[pp.~1--2]{jalan}. A schedule assigns each positive integer slot to one of finitely many labelled agents. Agents may remain unused. Uses of an agent of positive integer period $p$ must be at least $p$ slots apart. A team $[p;x]$ consists of $x$ agents of period $p$. It contributes $x/p$ to the density $D$, the sum of reciprocal periods over all agents.
+
+A cutoff guarantees a schedule whenever the density is at least that cutoff. Write $\delta_k$ for the infimum of the density cutoffs guaranteeing a schedule for at most $k$ distinct periods. Jalan \cite[Conjecture~8.1, p.~8]{jalan} writes
+\begin{quote}
+\lq\lq For every $k\ge2$, $\displaystyle\delta_k=\sum_{j=0}^{k-2}\frac1{2^j+1}+\frac1{2^{k-1}}$.''\\
+\lq\lq The first open case is $\delta_4=139/120$.''
+\end{quote}
+We treat this case, including the endpoint.
+
+\begin{theorem}\label{thm:main}
+For finite families of labelled agents with positive integer periods taking at most four values, the least real $T$ such that a sum of reciprocal periods at least $T$ guarantees a schedule is $139/120$.
+\end{theorem}
+
+Jalan proved the lower bound and the cases of two and three periods \cite[Theorems~4.2, 3.1 and 1.1]{jalan}. AFTD \cite{core} classified failures of the four single folds and covered the exceptional family. Eriksson \cite[Theorem~4.2, pp.~5--7]{eriksson} used rounding losses and two bounds on the last multiplicity. Eriksson's team schedules give labelled schedules by cycling each team's agents \cite[Lemma~2.2]{jalan}. AFTD subsequently proved the formula for every $k$ \cite{all}.
+
+Sections 2 and 3 give the conditional cutoffs. Sections 4 and 5 prove Theorem~\ref{thm:main} by bounding the final folded period directly. This proof uses the smaller cases of Jalan and the explicit schedules below. The appeal to AFTD's general theorem in Section 3 is confined to the extension.
+
+\section{When compression is exact}
+
+We apply the visit-ranking and rescaling argument of Kawamura and Soejima \cite[Theorem~11 and proof, pp.~12--13 of the preprint]{ks} to the slots occupied by the additional agents. In point patrolling the time between visits is bounded by a prescribed idle time. Here the original agents force that bound. The criterion below combines the obstruction behind Jalan's Lemma~4.1 \cite[p.~3]{jalan} with the regularly spaced construction used for period two by Kawamura and Kobayashi \cite[Lemma~6]{kk} and for seven-slot blocks by AFTD \cite{core}.
+
+\begin{proposition}\label{prop:reduce}
+Let $P$ be a finite family of agents with positive integer periods and let $L\ge2$ be an integer. Suppose $P$ cannot cover $L$ consecutive slots but admits a schedule with one extra agent of period $L$. For any finite family $Q$ of additional agents with positive integer periods, $P\cup Q$ admits a schedule if and only if $Q$ alone admits one after replacing each period $p$ by $\lceil p/L\rceil$.
+\end{proposition}
+
+\begin{proof}
+In any schedule of $P\cup Q$, every $L$ consecutive slots meet $Q$. Its slots $t_1<t_2<\cdots$ therefore satisfy $t_{j+h}-t_j\le Lh$. Two uses of an agent of period $p$ are at least $\lceil p/L\rceil$ ranks apart. Conversely, in the assumed schedule with one extra agent, its successive gaps are at most $L$ and at least $L$. Replace its occurrences in order by the compressed schedule. Each gap of $h$ ranks now spans $Lh$ slots.
+\end{proof}
+
+\begin{theorem}\label{thm:tail}
+Let $L\ge2$ be an integer and let a finite family $P$ of agents of positive integer periods fail to cover $L$ consecutive slots but admit a schedule with one extra period-$L$ agent. Add teams of positive integer periods $p\le q$ and positive integer sizes $x,y$, respectively. The resulting family admits a schedule exactly when
+\[
+ \frac{x}{\lceil p/L\rceil}+\frac{y}{\lceil q/L\rceil}\ge1.
+\]
+The least cutoff on the added density $x/p+y/q$ guaranteeing a schedule for all such teams is
+$\displaystyle B_L(2)=\frac1{L+1}+\frac1{2L}$.
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:reduce} and Jalan's two-team criterion \cite[Theorem~3.1, p.~3]{jalan}, combining equal periods. Suppose the test fails. Write $M=\lceil p/L\rceil-1$, $N=\lceil q/L\rceil-1$ and $A=M+1$. Then $N\ge M\ge x\ge1$. Integrality turns strict failure into
+\[
+ Ay\le (A-x)(N+1)-1=(A-x)N+M-x.
+\]
+Since $p\ge LM+1$ and $q\ge LN+1$, we have
+\[
+ \frac xp+\frac yq\le \frac{x}{LM+1}+
+ \frac{(A-x)N+M-x}{A(LN+1)}.
+\]
+For fixed $M,x$, the right side is fractional linear in $N\ge M$. Its endpoint values at $M$ and infinity are
+\[
+ \frac{A-1/A}{LM+1},\qquad
+ \frac{x}{LM+1}+\frac{A-x}{LA}.
+\]
+The second increases with $x$ and is at most $g(M)=M/(LM+1)+1/(LA)$.
+The first is strictly below $g(M)$ since $M/(LM+1)<1/L$.
+Every finite $N$ therefore gives a strict bound by $g(M)$ (the weight of the first endpoint is $(LM+1)/(LN+1)$).
+The function $g$ decreases for real $M\ge1$ since its derivative is $1/(LM+1)^2-1/(L(M+1)^2)<0$ by $LM+1>\sqrt L(M+1)$. Its maximum is $B_L(2)$.
+
+For sharpness use the last two teams of Jalan's Theorem~4.1 \cite[pp.~3--4]{jalan} with $a=L$. Take $[L+1;1]$ and $[2Lh+1;h]$ with integer $h\ge1$. Their compressed density is $1/2+h/(2h+1)<1$, and their original density tends to $B_L(2)$ from below.
+\end{proof}
+
+\begin{corollary}\label{cor:core}
+For one agent of period three and three of period five, augmented by two teams of arbitrary positive integer periods and positive integer sizes, the least total density cutoff guaranteeing a schedule is $949/840$.
+\end{corollary}
+
+\begin{proof}
+For these original agents and added periods $6\le p<q$, AFTD \cite{core} used an added density of $9/40$ to obtain compressed density at least one \cite[Four types]{all}. We sharpen this sufficient bound to $1/8+1/14=11/56$ and prove necessity of the compressed test.
+
+Following Eriksson \cite[Theorem~3.1(a), p.~4]{eriksson}, suppose the four agents cover seven slots. Count occurrences of the period-three agent in all five length-three windows and in all three length-five windows. The two sums weight the slots identically, by $(1,2,3,3,3,2,1)$. Each short window contains at most one such occurrence. Each long window contains at least two, since the other three agents can fill at most three slots. The same weighted sum is therefore at most five and at least six.
+
+A period-seven agent suffices by the schedule of Kawamura and Kobayashi \cite[pp.~83:1--83:2]{kk}, written up to rotation and labelling as \texttt{RBABBAB} by Jalan \cite[Proposition~6.2, pp.~6--7]{jalan}. Repeat the word, using the extra agent at \texttt{R} and the period-three agent at \texttt{A}. The cyclic \texttt{A} gaps are $3,4$. The \texttt{B} gaps are $2,1,2,2$, so cycling the three period-five agents gives gaps at least five. Theorem~\ref{thm:tail} gives $1/3+3/5+B_7(2)=949/840$.
+\end{proof}
+
+Adding $[8;1]$ and $[14h+1;h]$ gives unschedulable instances whose densities tend to this cutoff as $h\to\infty$. For one added team $[p;x]$ this recovers the known test $p\le7x$. Jalan's reserved slots give sufficiency \cite[Proposition~6.2, p.~7]{jalan}, and Eriksson's seven-slot obstruction \cite[Theorem~3.1(a), p.~4]{eriksson} with Jalan's Lemma~4.1 gives necessity for $p\ge7x+1$. This is one case of the classification question in \cite[p.~8]{jalan}. The full three-period classification and a common explanation of the packing and covering constants remain outside this argument.
+
+\section{Sharp bounds for any number of added periods}
+
+To bound the original density, compare the smallest periods that give the same rounded value at two different spacings.
+
+\begin{theorem}\label{thm:all}
+Let $L\ge2$ and $r\ge1$ be integers. Suppose a finite family $P$ of agents with positive integer periods cannot cover $L$ consecutive slots but can cover all positive slots with one extra period-$L$ agent. For finite families $Q$ of additional agents whose positive integer periods $p_i$ take at most $r$ distinct values, the least cutoff on their density $D(Q)=\sum_{i\in Q}1/p_i$ guaranteeing a schedule of $P\cup Q$ is
+\[
+ B_L(r)=\sum_{j=0}^{r-2}\frac1{2^j L+1}+\frac1{2^{r-1}L},
+\]
+with an empty sum for $r=1$. Without a bound on the number of distinct periods in $Q$, the least cutoff is $\sum_{j\ge0}1/(2^jL+1)$.
+
+Fix $L\ge3$ and $r\ge2$. Consider any sequence of such families $Q$ with $P\cup Q$ unschedulable and $D(Q)\to B_L(r)$. Eventually each $Q$ consists of one agent of each period $2^jL+1$ for $0\le j\le r-2$ and a single team $[q;y]$ of $y$ agents of period $q>2^{r-1}Ly$.
+\end{theorem}
+
+\begin{proof}
+For a list $A$ of positive integer periods, counting multiplicities, put
+\[
+ W_L(A)=\sum_{a\in A}\frac1{L(a-1)+1}.
+\]
+If $A$ is obtained from $Q$ by rounding each $p_i$ up after division by $L$, then $D(Q)\le W_L(A)$. Equality holds when all periods are the smallest possible for their rounded values. By Proposition~\ref{prop:reduce}, failure of $P\cup Q$ is equivalent to failure of $A$.
+
+\emph{Spacing two.} We first show that every unschedulable $A$ with at most $r$ distinct periods satisfies
+\[
+ W_2(A)<B_2(r).
+\]
+Replace every $a$ by $2a-1$ and adjoin one period-two agent. Proposition~\ref{prop:reduce} with just that agent as the original family shows that the enlarged list is unschedulable. It has at most $r+1$ distinct periods. By AFTD's inclusive upper bound \cite[Lifting and conclusion]{all},
+\[
+ \tfrac12+W_2(A)<\delta_{r+1}=\tfrac12+B_2(r).
+\]
+Thus the spacing-two bound follows directly from the general theorem. The same construction, using the dyadic agents of Section 5, works for powers of two. The comparison below also covers all intermediate integer spacings.
+
+\emph{Changing the spacing.} We prove $W_L(A)<B_L(r)$ for all failing lists by induction on $r$, simultaneously for all $L\ge2$. A failing list has no period one. For one period $a$ its multiplicity is at most $a-1$, giving weight at most $(a-1)/(L(a-1)+1)<1/L$. The empty list also satisfies the bound. For $r=2$ use Theorem~\ref{thm:tail} on the smallest possible periods, taking $L-1$ original agents of period $L$. These original agents cover at most $L-1$ slots in an $L$-window and suffice with one more. Proposition~\ref{prop:reduce} gives failure for these added periods, whose density is exactly $W_L(A)$. A single period is covered by the preceding estimate since $1/L<B_L(2)$.
+
+Let $r\ge3$ and $L\ge3$. If $A$ has no period two, each $a\ge3$ satisfies
+\[
+ \frac{2a-1}{L(a-1)+1}\le \rho:=\frac5{2L+1}.
+\]
+Indeed, cross multiplication leaves $(L-2)(a-3)\ge0$. Thus $W_L(A)<\rho B_2(r)$. To compare this with $B_L(r)$, separate its first two summands and write
+\[
+ R=B_2(r)-\tfrac13-\tfrac15
+ \le\sum_{j=2}^{r-2}2^{-j-1}+2^{-r}=\tfrac14-2^{-r}.
+\]
+On passing from $B_2(r)$ to $B_L(r)$ the second summand scales by exactly $\rho$. Each later summand scales by at least $2/L$, since $L(2^{j+1}+1)\ge2(2^j L+1)$. The final term scales by $2/L$. Hence
+\[
+ B_L(r)-\rho B_2(r)
+ \ge \frac{L-2}{2L+1}\left(\frac1{3(L+1)}-\frac RL\right)>0,
+\]
+since $L/(3(L+1))\ge1/4$. This gives a positive gap independent of $A$.
+
+If $A$ contains an agent of period two, it contains just one, since two such agents suffice. Remove it and replace each remaining $a$ by $b=\lceil a/2\rceil$ to form $A'$. This is the period-two reduction of Kawamura and Kobayashi \cite[Lemma~6, p.~83:4]{kk}, also used in the dyadic reduction of \cite{all}. By Proposition~\ref{prop:reduce}, $A'$ is unschedulable. It has at most $r-1$ distinct periods. Since $a-1\ge2(b-1)$, induction gives
+\[
+ W_L(A)\le\frac1{L+1}+W_{2L}(A')
+ <\frac1{L+1}+B_{2L}(r-1)=B_L(r).
+\]
+
+\emph{Sharpness.} Scale the obstruction of Kawamura and Soejima \cite[Theorem~17, p.~16 of the preprint]{ks} using the family in Jalan's Theorem~4.2 \cite[p.~4]{jalan}. Take one agent of each period $2^jL+1$ for $0\le j\le r-2$ and $h\ge1$ agents of period $2^{r-1}Lh+1$. After division by $L$ and rounding up, the singletons have periods $2^j+1$ and the last team has period $2^{r-1}h+1$. This is Jalan's failing list for $r\ge2$. For $r=1$ the $h$ agents have rounded period $h+1$ and fail as well. The added densities tend to $B_L(r)$ from below. The successive differences of the cutoffs are $1/(u+1)-1/(2u)>0$ with $u=2^{r-1}L$. Passing to their limit proves the unrestricted assertion, since every individual family is finite. At $L=2$, adding back $1/2$ gives the unrestricted constant of Kawamura and Kobayashi \cite[Theorem~1]{kk} and Mishra \cite[Theorem~4.7, p.~9 of the preprint]{mishra}.
+
+\emph{Near the cutoff.} Fix $L\ge3$. Failure with density tending to $B_L(r)$ forces a rounded period two eventually. For $r\ge3$ this follows from the positive gap above. For $r=2$, one period gives at most $1/L$, and two periods with smallest rounded value at least three give at most $g(2)<g(1)$ by the proof of Theorem~\ref{thm:tail}. There is only one agent rounding to two. Its actual period must eventually be $L+1$, since a larger value loses at least $1/(L+1)-1/(L+2)$ from the weight bound. Delete that agent. The remaining original periods rounded at spacing $2L$ give precisely $A'$, by $\lceil\lceil p/L\rceil/2\rceil=\lceil p/(2L)\rceil$. Their density tends to $B_{2L}(r-1)$ and at most $r-1$ distinct periods remain. Repeating this argument $r-1$ times leaves a nonempty team $[q;y]$, since the limiting remaining density is positive. Its rounded list fails exactly when $\lceil q/(2^{r-1}L)\rceil>y$, as asserted.
+\end{proof}
+
+For example, with the original periods $3,5,5,5$ and at most three added periods, the sharp total cutoff is
+\[
+ \frac{14}{15}+\frac18+\frac1{15}+\frac1{28}=\frac{65}{56}.
+\]
+AFTD \cite[Five types]{all} used the seven-slot construction at the universal five-period cutoff $869/720$. Here every sequence of failures approaching $65/56$ eventually has additional singleton periods $8,15$ and one team $[q;y]$ with $q>28y$.
+
+\section{Balanced folds}
+
+We use the folding method of Jalan \cite[Lemma~5.1]{jalan} in the multi-team form of Eriksson \cite[Lemma~2.1]{eriksson}.
+
+\begin{lemma}[Balanced fold]\label{lem:fold}
+In a finite family of agents with positive integer periods, select $x$ agents of common period $a$ as a team. If $x\ge a$, this team covers all slots. If $0<x<a$, any schedule for the other agents with their periods $p$ replaced by
+\[
+ F_{a,x}(p)=\left\lceil p\frac{a-x}{a}\right\rceil
+\]
+extends to a schedule of the original instance.
+\end{lemma}
+
+\begin{proof}
+With $x\ge a$ use the team cyclically. For $0<x<a$, put $q=(a-x)/a$ and index slots temporarily by the nonnegative integers. Reserve the slots $s_j=\lceil j/q\rceil-1$ for the other agents, for $j=1,2,\ldots$. There are $a-x$ reserved slots among $0,\ldots,a-1$, since $s_j<a$ exactly when $j\le a-x$. Also $s_{j+a-x}=s_j+a$. The complement has $x$ slots per block of length $a$ in a repeating pattern. Cycling its $x$ agents gives each one gap $a$. A separation of $k$ reserved ranks gives an original gap
+\[
+ s_{j+k}-s_j\ge \lfloor k/q\rfloor.
+\]
+This follows from $\lceil u+v\rceil\ge \lceil u\rceil+\lfloor v\rfloor$. Thus a folded gap of at least $\lceil pq\rceil$ gives an original gap of at least $p$. Adding one to all slot indices gives the desired positive-slot schedule.
+\end{proof}
+
+Assume now that the density is at least $139/120$. For a family with at most three distinct periods, Jalan's Theorem~1.1 applies since $139/120>13/12$. For exactly four, write $a<b<c<d$ for the periods and $x,y,z,m$ for their positive multiplicities. Use $T=139/120$ throughout. If the smallest team saturates its calendar, Lemma~\ref{lem:fold} finishes the schedule. We may therefore assume $0<x<a$, so $a\ge2$.
+
+\subsection*{A large second period}
+Use AFTD's first-fold estimate \cite[proof, large second period]{core}, also in Eriksson \cite[Theorem~4.2, Case~1, p.~6]{eriksson}. With $q=(a-x)/a$, each remaining period $t\ge b$ satisfies $F_{a,x}(t)/t\le q+1/b$. Their original density is at least $T-x/a=q+19/120$. If $b\ge15$, then
+\[
+ \frac{13}{12}(q+1/b)\le q+\frac1{12}+\frac{13}{180}
+ =q+\frac7{45}<q+\frac{19}{120}.
+\]
+The once-folded density is consequently at least $13/12$. There are at most three distinct folded periods, even if some coincide. Apply Jalan's Theorem~1.1 and lift the schedule by Lemma~\ref{lem:fold}.
+
+\subsection*{A large third period}
+Suppose $b\le14$. Put $B=F_{a,x}(b)$. The case $y\ge B$ is again saturation. Otherwise let $H(t)=F_{B,y}(F_{a,x}(t))$ and set
+\[
+ q_1=\frac{a-x}{a},\qquad q_2=\frac{B-y}{B},\qquad
+ E=q_2\frac{a-1}{a}+\frac{B-1}{B}.
+\]
+For positive integers $v$ and $w$, $\lceil v/w\rceil\le (v+w-1)/w$. Apply this to each fold to get $H(t)\le q_1 q_2 t+E$. The first finite inequality, stated in the appendix, gives
+\[
+ T-\frac xa-\frac yb-\left(q_1q_2+\frac{E}{35}\right)\ge\frac{9}{280}.
+\]
+If $c\ge35$, both remaining periods $t=c,d$ have $H(t)/t\le q_1q_2+E/35$. Their density before folding is at least $T-x/a-y/b$, so their twice-folded density is at least one. Jalan's Theorem~3.1 gives a schedule with at most two folded periods. Applying Lemma~\ref{lem:fold} twice yields the required schedule.
+
+\subsection*{Small second and third periods}
+We now have $b\le14$ and $c\le34$. Put $C=H(c)$. Saturation covers the twice-folded slots if $z\ge C$. For $0<z<C$, put
+\[
+ q_3=\frac{C-z}{C},\qquad S=q_1q_2q_3,\qquad U=q_3 E,\qquad
+ r=T-\frac xa-\frac yb-\frac zc.
+\]
+The last team has folded period $f(t)=\lceil q_3 H(t)\rceil$ at $t=d$ and $m\ge rd$. Also $f(t)\le\lceil St+U\rceil$. If $Sk+U\le rk$ at any $k>0$, then $U\ge0$ gives $r\ge S$ and $St+U\le rt$ for every $t\ge k$. Thus $f(d)\le m$ throughout that range. For a smaller $d$, the direct inequality $f(d)-1<rd$ also implies $f(d)\le m$ since both $m$ and $f(d)$ are integers.
+
+The second finite check in the appendix verifies these bounds. The two exceptional prefixes are the same ones found by Eriksson \cite[Theorem~4.2, Case~3, pp.~6--7]{eriksson}. Our test finds an affine endpoint at $c+1$ or at $\max(33,c+1)$ for every prefix except these two. In the latter range the same check verifies the direct inequality for every $c<d<33$. Whenever $f(d)\le m$, cycle the last team on its folded calendar and lift all three folds.
+
+For $(a,b,c;x,y,z)=(2,3,5;1,1,1)$, use the dyadic reduction as in \cite[proof, periods 2, 3 and 5]{core}. Each fold sends $t$ to $\lceil t/2\rceil$. Hence $f(d)=\lceil d/8\rceil$, since for any positive integer $M$, $f(d)\le M$ is equivalent to $d\le 8M$. Here $r=1/8$, so $d\le 8m$.
+
+For $(3,5,7;1,3,1)$ the seven-slot schedule in Corollary~\ref{cor:core} already suffices, as in Eriksson \cite[Theorem~4.2, p.~6]{eriksson}. Here is an alternative calendar using all four teams. Repeat the 13-slot team word \texttt{ABBABCBABBABR}. The symbol \texttt{R} is reserved for the fourth team. Label successive occurrences of \texttt{B} cyclically with its three agents. The cyclic \texttt{A} gaps are $3,4,3,3$, the \texttt{C} gap is $13$, and the cyclic gaps between consecutive \texttt{B} occurrences are $1,2,2,2,1,2,3$. Each sum of three consecutive entries in this last list is at least $5$, so the gap condition holds for each \texttt{B} label. The density gives $m/d\ge T-1/3-3/5-1/7=23/280>1/13$. Cycling the fourth team on the reserved slots gives gaps $13m\ge d$.
+
+\section{Sharpness}
+
+Use the obstruction of Kawamura and Soejima \cite[Theorem~17, p.~16 of the preprint]{ks}, as given by Jalan in Lemma~4.2 \cite[p.~4]{jalan}. One agent of period $2$ cannot cover two consecutive slots. If a collection cannot cover $L$ consecutive slots, adding one agent of period $L+1$ cannot cover $2L$ consecutive slots. In a hypothetical covering of the two length-$L$ halves, the added agent must occur in each half, and its period permits only one occurrence per half. Between the two occurrences there are at least $L$ slots covered by the original collection, a contradiction. Iterating gives the eight-slot obstruction for the three agents with periods $2,3,5$.
+
+As in Jalan's Lemma~4.1 \cite[p.~3]{jalan}, add $h\ge1$ agents of period $8h+1$. In a schedule there would be a long-agent slot $s$ in the first eight slots and another in each of the $h$ consecutive blocks of eight slots immediately after $s$. At least $h+1$ long-agent slots would lie between $s$ and $s+8h$, inclusive. Their labels must all be distinct, but there are only $h$ long agents. These four-period instances have densities
+\[
+ \frac12+\frac13+\frac15+\frac{h}{8h+1}
+ =\frac{139}{120}-\frac{1}{8(8h+1)}.
+\]
+They disprove every smaller cutoff. Together with the upper bound at equality this proves Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:dyadic}
+Let $s\ge1$ be an integer. Start with one agent of each period $2^j+1$ for $0\le j<s$, and add two teams of positive integer periods $p\le q$ and positive integer sizes $x,y$. A schedule exists exactly when
+\[
+ x/\lceil p/2^s\rceil+y/\lceil q/2^s\rceil\ge1.
+\]
+As implied by AFTD \cite{all} and the lower bound of Jalan \cite[Theorem~4.2]{jalan}, the least total density cutoff guaranteeing a schedule in this family is
+$\sum_{j=0}^{s}1/(2^j+1)+1/2^{s+1}$.
+\end{corollary}
+
+\begin{proof}
+The original agents cannot cover $2^s$ consecutive slots by the doubling argument above. They leave exactly the multiples of $2^s$ free if agent $j$ occupies the slots congruent to $2^j$ modulo $2^{j+1}$, since $2^{j+1}\ge2^j+1$. One extra agent of period $2^s$ fills these slots. Apply Theorem~\ref{thm:tail} with $L=2^s$ and add the original density. This recovers a restricted case of the general threshold in \cite{all} and decides individual instances below it.
+\end{proof}
+
+\appendix
+\section{Finite integer inequalities}\label{sec:finite}
+
+The accompanying \texttt{verify.py} evaluates the following two finite assertions by enumerating each tuple and comparing integers.
+\begin{enumerate}
+\item For $2\le a<b\le14$, $1\le x<a$, and $1\le y<F_{a,x}(b)$,
+\[
+ T-x/a-y/b-q_1 q_2-E/35\ge 9/280.
+\]
+Multiplying by $840abB$ clears its denominators.
+\item For the same $(a,b,x,y)$, every $b<c\le34$, and $1\le z<H(c)$, exclude the two explicit prefixes above. First test $Sk+U\le rk$ at $k=c+1$. If that test fails, it holds at $k=\max(33,c+1)$ and $f(t)-1<rt$ holds at every integer $c<t<33$. The positive factors $120abc\,aBC$ and $120abc$ respectively clear denominators in these tests.
+\end{enumerate}
+The ranges give all unsaturated cases left by the reductions in the proof. The strict direct inequality admits equality in $m\ge rd$.
+
+The compression criterion, the density bounds and stability in Theorems~\ref{thm:tail} and~\ref{thm:all}, and Corollaries~\ref{cor:core} and~\ref{cor:dyadic} are written proofs.
+
+The declaration \mbox{\texttt{jalan\_conjecture\_eight\_one\_four\_periods}} proves leastness for real cutoffs and schedules on positive integer slots. The declaration \mbox{\texttt{four\_period\_threshold}} proves the upper guarantee on integer slots with rational density. \href{https://github.com/the-omega-institute/trureturing/blob/ffab768f8409d9b440e0f0584722ed664807c6ba/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperBound.lean}{Lean statements and proofs.} The first finite assertion is the rational inequality \nolinkurl{prefix_slack} in \href{https://github.com/the-omega-institute/trureturing/blob/ffab768f8409d9b440e0f0584722ed664807c6ba/D5/S3/Combinatorics/PinwheelCovering/FourPeriodUpperCutoff.lean}{the large-period argument}. The second is \nolinkurl{small_prefix_check} in the four-period proof.
+
+\begin{thebibliography}{9}
+\bibitem{jalan} A. Jalan, \emph{A Sharp Density Threshold for Pinwheel Covering with Three Distinct Periods}, arXiv:2612.00099v1 (2026). \url{https://arxiv.org/abs/2612.00099v1}.
+\bibitem{core} AFTD, \href{https://github.com/rainwangphy/aftd-platform/blob/72d120059262eb672e1856adf961c9e45ca697f6/web/blog/2026-12-03-pinwheel-four-team-fold-exception-has-three-five-core.json}{\emph{Four failed pinwheel folds at density 139/120 force one period-three agent and three period-five agents}}, 3 December 2026. The \href{https://github.com/rainwangphy/aftd-platform/blob/72d120059262eb672e1856adf961c9e45ca697f6/lean/AFTD/Kb/Tcs/PinwheelFourTeamThreeFiveCoreCover.lean}{companion core theorem} covers the remaining two teams at total density at least $139/120$ via the \href{https://github.com/rainwangphy/aftd-platform/blob/72d120059262eb672e1856adf961c9e45ca697f6/lean/AFTD/Kb/Tcs/PinwheelSevenResidualTwoTeamDensity.lean}{residual density bound} $9/40$.
+\bibitem{eriksson} L. Eriksson, \emph{Complete Resolution of Jalan's Open Conjecture for Four-Period Pinwheel Covering ($\delta_4=139/120$), Sharp Second Thresholds $\delta_3^{(2)}=113/105$ and $\delta_4^{(2)}=8/7$, and Stability-Boosted $k=5$ Cutoff ($a_2\ge15$)}, ARR-2026-2C5S4P14PF9YR918, v1 (2026). \href{https://airr.science/papers/ARR-2026-2C5S4P14PF9YR918/ARR-2026-2C5S4P14PF9YR918-v1.pdf}{Version 1 PDF}.
+\bibitem{all} AFTD, \href{https://github.com/rainwangphy/aftd-platform/blob/47af851f70dcf999db549b30da9f8d4f2d69cc32/web/blog/2026-12-04-op-2742.json}{\emph{The Sharp Density Threshold for Pinwheel Covering with Any Number of Distinct Periods}}, dated 4 December 2026, released 5 December. The \href{https://github.com/rainwangphy/aftd-platform/blob/47af851f70dcf999db549b30da9f8d4f2d69cc32/lean/AFTD/Kb/Tcs/PinwheelCoverThresholdUpperBound.lean}{upper bound proof} supplies the endpoint for all $k\ge2$ and the \href{https://github.com/rainwangphy/aftd-platform/blob/47af851f70dcf999db549b30da9f8d4f2d69cc32/lean/AFTD/Kb/Tcs/PinwheelCoverThresholdDistinctPeriods.lean}{threshold theorem} gives equality of infima.
+\bibitem{kk} A. Kawamura and Y. Kobayashi, \emph{A Computer-Assisted Proof of the Optimal Density Bound for Pinwheel Covering}, ESA 2026, LIPIcs 388, 83:1--83:7. \url{https://doi.org/10.4230/LIPIcs.ESA.2026.83}.
+\bibitem{ks} A. Kawamura and M. Soejima, \emph{Simple strategies versus optimal schedules in multi-agent patrolling}, Theoret. Comput. Sci. 839 (2020), 195--206. \url{https://doi.org/10.1016/j.tcs.2020.07.037}. \href{https://arxiv.org/pdf/1411.6853v3#page=12}{Preprint, pp.~12--13 and 16}.
+\bibitem{mishra} A. Mishra, \emph{An Optimal Density Bound for Discretized Point Patrolling}, SODA 2026, 2846--2875. \url{https://doi.org/10.1137/1.9781611978971.105}. \href{https://arxiv.org/pdf/2510.22060v2#page=9}{Preprint, p.~9}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
