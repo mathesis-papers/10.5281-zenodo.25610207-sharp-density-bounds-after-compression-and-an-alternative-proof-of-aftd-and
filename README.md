@@ -5,13 +5,15 @@
 We give an affine proof of the sharp four-period cutoff 139/120 in Jalan's Conjecture 8.1 (arXiv:2612.00099v1, p. 8), established by AFTD (3 December 2026, four-fold classification and core theorem) and Eriksson (4 December 2026, Theorem 4.2). We apply Kawamura and Soejima's visit-ranking argument to families that cannot cover L consecutive slots but suffice with one extra agent of period L. Starting from AFTD's general theorem, we find the sharp added density for any bound on the number of added periods. For L ≥ 3, failures approaching a fixed cutoff eventually have a prescribed sequence of singleton periods followed by one team. With original periods 3,5,5,5, the sharp total cutoffs for two and three added periods are 949/840 and 65/56.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25610209](https://doi.org/10.5281/zenodo.25610209)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25610207](https://doi.org/10.5281/zenodo.25610207)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [jalan-2026-pinwheel-covering-conjecture-8-1-four-periods](https://mathesis-omega-research.apps.chrono-ai.fun/papers/jalan-2026-pinwheel-covering-conjecture-8-1-four-periods?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Sharp density bounds after compression and an alternative proof of AFTD and Eriksson's four-period result on Jalan's pinwheel covering conjecture. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/jalan-2026-pinwheel-covering-conjecture-8-1-four-periods?version=1
+Haobo Ma, Wenlin Zhang (2026). Sharp density bounds after compression and an alternative proof of AFTD and Eriksson's four-period result on Jalan's pinwheel covering conjecture. Mathesis, version 1. https://doi.org/10.5281/zenodo.25610209
 
 ## Statement progress
 
